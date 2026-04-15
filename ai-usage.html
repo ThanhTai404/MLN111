@@ -1,0 +1,985 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & Triết Học — Triết Học Marx</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ---- AI page specific ---- */
+    .use-case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+
+    .use-case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .use-case-card:hover {
+      border-color: var(--border);
+      background: var(--bg-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .use-case-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .use-case-card:hover::after { transform: scaleX(1); }
+
+    .use-case-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .use-case-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+    .use-case-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .use-case-text {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Demo chat */
+    .demo-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 5rem 2rem;
+    }
+
+    .demo-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Prompt gallery */
+    .prompt-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .prompt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .prompt-card:hover {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-dim);
+    }
+
+    .prompt-card-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .prompt-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .prompt-card:hover p { color: var(--text-primary); }
+
+    /* Comparison table */
+    .ai-compare {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 2rem 0;
+    }
+
+    .ai-compare-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ai-compare-col-h {
+      padding: 1rem 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ai-compare-col-h.gold { color: var(--accent-gold); }
+    .ai-compare-col-h.muted { color: var(--text-muted); }
+
+    .ai-compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .ai-compare-row:last-child { border-bottom: none; }
+    .ai-compare-row:hover { background: var(--bg-hover); }
+
+    .ai-compare-cell {
+      padding: 0.85rem 1.25rem;
+      font-size: 0.855rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .ai-compare-cell:last-child { border-right: none; }
+    .ai-compare-cell strong { color: var(--text-primary); }
+    .ai-compare-cell.pos { color: #34d399; }
+    .ai-compare-cell.neg { color: #e74c3c; }
+
+    /* Marx-AI connection */
+    .connection-block {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(139,32,32,0.06));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      margin: 2rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .connection-block::before {
+      content: '"';
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--accent-gold);
+      opacity: 0.1;
+      line-height: 1;
+    }
+
+    .connection-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.35;
+    }
+
+    .connection-block p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* Process steps (horizontal) */
+    .h-steps {
+      display: flex;
+      gap: 0;
+      margin: 2rem 0;
+      overflow-x: auto;
+    }
+
+    .h-step {
+      flex: 1;
+      min-width: 140px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .h-step:not(:first-child) { border-left: none; }
+
+    .h-step:hover {
+      background: var(--bg-hover);
+      z-index: 1;
+    }
+
+    .h-step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .h-step-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+
+    .h-step-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .h-step-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Tool cards */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .tool-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-3px);
+    }
+
+    .tool-logo {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      margin: 0 auto 0.75rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      background: var(--bg-secondary);
+    }
+
+    .tool-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .tool-desc {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Limit section */
+    .limit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .limit-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .limit-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    .limit-content h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .limit-content p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* AI thinking indicator */
+    .ai-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.3);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #34d399;
+      letter-spacing: 0.04em;
+    }
+
+    .ai-dot {
+      width: 6px; height: 6px;
+      background: #34d399;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Responsive chat */
+    @media (max-width: 640px) {
+      .h-steps { flex-direction: column; }
+      .h-step:not(:first-child) { border-left: 1px solid var(--border-subtle); border-top: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======================== NAVBAR ======================== -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    
+    <span class="brand-text">Triết Học Marx</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"> Trang Chủ</a></li>
+    <li><a href="content.html"> Nội Dung</a></li>
+    <li><a href="ai-usage.html" class="active"> AI & Triết Học</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+
+<!-- ======================== PAGE HERO ======================== -->
+<div class="page-hero">
+  <div class="ai-indicator" style="margin-bottom:1.25rem;">
+    
+    AI đang sẵn sàng
+  </div>
+  <h1>AI & Triết Học Marx</h1>
+  <p>
+    Khám phá cách trí tuệ nhân tạo có thể hỗ trợ việc học và nghiên cứu triết học,
+    đồng thời phản ánh các câu hỏi triết học sâu sắc từ chính Marx.
+  </p>
+</div>
+
+<!-- ======================== CONNECTION SECTION ======================== -->
+<section class="section">
+  <div class="section-inner">
+    <div class="connection-block reveal">
+      <div class="badge" style="margin-bottom:1.25rem;">Kết Nối Triết Học & AI</div>
+      <h3>AI Có Thể Biết Chân Lý Không?<br>Hay Đây Là "Câu Hỏi Thực Tiễn"?</h3>
+      <p>
+        Marx nói rằng câu hỏi về chân lý không phải lý thuyết mà là thực tiễn.
+        Ngày nay, AI có thể trả lời hàng nghìn câu hỏi về triết học — nhưng liệu
+        những câu trả lời đó có phải "chân lý"? Hay chúng chỉ là
+        <em>mô hình thống kê lớn chưa qua kiểm nghiệm thực tiễn</em>?
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-top:2rem;">
+      <div class="card reveal">
+        
+        <h3 class="card-title">AI Trả Lời Lý Thuyết</h3>
+        <p class="card-text">
+          AI như ChatGPT, Gemini có thể <em>giải thích</em> triết học rất trôi chảy.
+          Nhưng theo Marx, đây chỉ là "câu trả lời lý thuyết" —
+          chưa phải chân lý cho đến khi được kiểm nghiệm bởi người học qua thực tiễn nghiên cứu, thảo luận, ứng dụng.
+        </p>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        
+        <h3 class="card-title">Người Học Kiểm Nghiệm</h3>
+        <p class="card-text">
+          Khi bạn dùng AI để học, rồi <em>áp dụng</em> vào bài tập, thảo luận, và đối chiếu với tài liệu —
+          đó chính là "thực tiễn kiểm nghiệm". Khi hiểu đúng và làm được, chân lý được xác nhận.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== USE CASES ======================== -->
+<section class="section" style="background:var(--bg-secondary);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Ứng Dụng Thực Tế</div>
+      <h2 class="section-title">6 Cách Dùng AI Học Triết Học Hiệu Quả</h2>
+      <p class="section-subtitle">Từ giải thích đơn giản đến phân tích chuyên sâu — AI là công cụ mạnh mẽ nếu dùng đúng cách</p>
+    </div>
+
+    <div class="use-case-grid">
+      <div class="use-case-card reveal">
+        <div class="use-case-num">Cách 01</div>
+        
+        <h3 class="use-case-title">Giải Thích Khái Niệm Khó</h3>
+        <p class="use-case-text">
+          Yêu cầu AI giải thích các khái niệm triết học phức tạp theo nhiều cách:
+          bằng ngôn ngữ đơn giản, bằng ví dụ cuộc sống hàng ngày, hoặc theo từng cấp độ chi tiết.
+        </p>
+      </div>
+
+      <div class="use-case-card reveal reveal-delay-1">
+        <div class="use-case-num">Cách 02</div>
+        
+        <h3 class="use-case-title">Thảo Luận & Phản Biện</h3>
+        <p class="use-case-text">
+          Dùng AI như "đối thủ tranh luận" — yêu cầu nó phản bác quan điểm của bạn,
+          đặt câu hỏi về lập luận, hoặc đóng vai Feuerbach phản biện lại Marx.
+        </p>
+      </div>
+
+      <div class="use-case-card reveal reveal-delay-2">
+        <div class="use-case-num">Cách 03</div>
+        
+        <h3 class="use-case-title">Kết Nối Triết Học Với Thực Tế</h3>
+        <p class="use-case-text">
+          Hỏi AI: <em>"Cho tôi ví dụ về nhận định của Marx trong cuộc sống hiện đại"</em>
+          — giúp bạn hiểu triết học không phải chuyện xa xôi mà ngay trong đời sống.
+        </p>
+      </div>
+
+      <div class="use-case-card reveal">
+        <div class="use-case-num">Cách 04</div>
+        
+        <h3 class="use-case-title">Hỗ Trợ Viết Bài Luận</h3>
+        <p class="use-case-text">
+          AI có thể giúp phác thảo cấu trúc bài luận, gợi ý luận điểm, kiểm tra logic,
+          hoặc cung cấp tài liệu tham khảo — nhưng bạn vẫn phải tự viết và suy nghĩ.
+        </p>
+      </div>
+
+      <div class="use-case-card reveal reveal-delay-1">
+        <div class="use-case-num">Cách 05</div>
+        
+        <h3 class="use-case-title">So Sánh Các Trường Phái Triết Học</h3>
+        <p class="use-case-text">
+          Yêu cầu AI so sánh Marx với Hegel, Feuerbach, Kant, Popper về cùng một vấn đề —
+          giúp bạn có cái nhìn toàn diện và hiểu sâu vị trí của Marx trong lịch sử triết học.
+        </p>
+      </div>
+
+      <div class="use-case-card reveal reveal-delay-2">
+        <div class="use-case-num">Cách 06</div>
+        
+        <h3 class="use-case-title">Ôn Tập & Kiểm Tra</h3>
+        <p class="use-case-text">
+          Yêu cầu AI ra đề thi, đặt câu hỏi theo kiểu Socrates, hoặc yêu cầu bạn
+          giải thích một khái niệm rồi phân tích xem bạn hiểu đúng không.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== DEMO CHAT ======================== -->
+<section class="demo-section">
+  <div class="demo-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Thử Nghiệm Ngay</div>
+      <h2 class="section-title">Hỏi AI về Triết Học Marx</h2>
+      <p class="section-subtitle">Chọn câu hỏi gợi ý hoặc tự nhập câu hỏi của bạn</p>
+    </div>
+
+    <!-- Prompt suggestions -->
+    <div class="prompt-gallery reveal">
+      <div class="prompt-card" onclick="setPrompt(this.querySelector('p').textContent)">
+        <div class="prompt-card-tag">Khái Niệm</div>
+        <p>Thực tiễn theo Marx khác gì so với "kinh nghiệm" thông thường?</p>
+      </div>
+      <div class="prompt-card" onclick="setPrompt(this.querySelector('p').textContent)">
+        <div class="prompt-card-tag">So Sánh</div>
+        <p>Tại sao Marx phê phán Feuerbach trong Luận Đề II?</p>
+      </div>
+      <div class="prompt-card" onclick="setPrompt(this.querySelector('p').textContent)">
+        <div class="prompt-card-tag">Ứng Dụng</div>
+        <p>Cho ví dụ minh họa câu "thực tiễn là tiêu chuẩn của chân lý" trong y học hiện đại.</p>
+      </div>
+      <div class="prompt-card" onclick="setPrompt(this.querySelector('p').textContent)">
+        <div class="prompt-card-tag">Phân Tích</div>
+        <p>Tại sao Marx nói đây là "câu hỏi thực tiễn" chứ không phải "câu hỏi lý thuyết"?</p>
+      </div>
+      <div class="prompt-card" onclick="setPrompt(this.querySelector('p').textContent)">
+        <div class="prompt-card-tag">Hiện Đại</div>
+        <p>Nhận định của Marx có còn đúng trong kỷ nguyên AI không?</p>
+      </div>
+      <div class="prompt-card" onclick="setPrompt(this.querySelector('p').textContent)">
+        <div class="prompt-card-tag">Tóm Tắt</div>
+        <p>Giải thích ba hình thức thực tiễn theo triết học Marxist bằng ngôn ngữ đơn giản.</p>
+      </div>
+    </div>
+
+    <!-- Chat interface -->
+    <div class="chat-container reveal" style="margin-top:1.5rem;">
+      <div class="chat-header">
+        <div>
+          
+        </div>
+        <div>
+          <div class="chat-title">AI Triết Học Marxist</div>
+          <div class="chat-sub">Hỗ trợ học tập MLN111 · Powered by demo</div>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg ai">
+          <div class="msg-avatar ai">M</div>
+          <div class="msg-bubble">
+            Xin chào! Tôi là trợ lý AI chuyên về Triết học Marx — Lênin. 
+            <br><br>
+            Bạn có thể hỏi tôi về <strong>Luận Đề Feuerbach</strong>, khái niệm <strong>thực tiễn</strong>,
+            <strong>chân lý khách quan</strong>, hoặc bất kỳ khái niệm nào trong chương trình MLN111.
+            <br><br>
+            Hãy chọn câu hỏi gợi ý phía trên hoặc nhập câu hỏi của bạn!
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Đặt câu hỏi về triết học Marx..." />
+        <button class="chat-send-btn" onclick="sendMessage()"></button>
+      </div>
+    </div>
+
+    <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:0.75rem;">
+       Đây là demo mô phỏng. Để có trải nghiệm AI đầy đủ, hãy dùng ChatGPT, Claude, hoặc Gemini với các prompt trên.
+    </p>
+  </div>
+</section>
+
+<!-- ======================== AI TOOLS ======================== -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Công Cụ Gợi Ý</div>
+      <h2 class="section-title">AI Tools Hỗ Trợ Học Triết Học</h2>
+      <p class="section-subtitle">Những công cụ phù hợp nhất để nghiên cứu và học triết học</p>
+    </div>
+
+    <div class="tool-grid reveal">
+      <div class="tool-card">
+        
+        <div class="tool-name">ChatGPT</div>
+        <div class="tool-desc">Giải thích chi tiết, thảo luận, phân tích văn bản triết học</div>
+      </div>
+      <div class="tool-card">
+        
+        <div class="tool-name">Google Gemini</div>
+        <div class="tool-desc">Tìm kiếm tài liệu, so sánh quan điểm, dịch thuật văn bản</div>
+      </div>
+      <div class="tool-card">
+        
+        <div class="tool-name">Claude (Anthropic)</div>
+        <div class="tool-desc">Phân tích sâu, viết bài luận, phản biện có hệ thống</div>
+      </div>
+      <div class="tool-card">
+        
+        <div class="tool-name">Perplexity AI</div>
+        <div class="tool-desc">Tìm kiếm tài liệu học thuật, trích dẫn nguồn đáng tin cậy</div>
+      </div>
+      <div class="tool-card">
+        
+        <div class="tool-name">NotebookLM</div>
+        <div class="tool-desc">Upload tài liệu, hỏi đáp dựa trên nội dung bài giảng của bạn</div>
+      </div>
+      <div class="tool-card">
+        
+        <div class="tool-name">Copilot (Bing)</div>
+        <div class="tool-desc">Tóm tắt, tra cứu nhanh, hỗ trợ viết theo cấu trúc</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== HOW TO USE EFFECTIVELY ======================== -->
+<section class="section" style="background:var(--bg-secondary);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Hướng Dẫn</div>
+      <h2 class="section-title">Quy Trình Dùng AI Học Triết Hiệu Quả</h2>
+      <p class="section-subtitle">
+        Theo tinh thần của Marx: không chỉ dùng AI để "biết" — mà phải
+        <em>thực hành, kiểm nghiệm và hiểu sâu</em>
+      </p>
+    </div>
+
+    <div class="h-steps reveal">
+      <div class="h-step">
+        <div class="h-step-num">1</div>
+        
+        <div class="h-step-label">Đọc Tài Liệu Gốc</div>
+        <div class="h-step-sub">Đọc bài giảng, giáo trình trước khi hỏi AI</div>
+      </div>
+      <div class="h-step">
+        <div class="h-step-num">2</div>
+        
+        <div class="h-step-label">Đặt Câu Hỏi Cụ Thể</div>
+        <div class="h-step-sub">Hỏi đúng chỗ không hiểu, không hỏi chung chung</div>
+      </div>
+      <div class="h-step">
+        <div class="h-step-num">3</div>
+        
+        <div class="h-step-label">Hỏi AI & Đọc Kỹ</div>
+        <div class="h-step-sub">Đọc phản hồi, không chỉ copy-paste</div>
+      </div>
+      <div class="h-step">
+        <div class="h-step-num">4</div>
+        
+        <div class="h-step-label">Kiểm Chứng Lại</div>
+        <div class="h-step-sub">So sánh với giáo trình, hỏi thêm nếu mâu thuẫn</div>
+      </div>
+      <div class="h-step">
+        <div class="h-step-num">5</div>
+        
+        <div class="h-step-label">Tự Diễn Đạt Lại</div>
+        <div class="h-step-sub">Viết lại bằng lời của mình — đây là "thực tiễn"</div>
+      </div>
+      <div class="h-step">
+        <div class="h-step-num">6</div>
+        
+        <div class="h-step-label">Kiểm Tra Kết Quả</div>
+        <div class="h-step-sub">Làm bài tập, thảo luận — xác nhận hiểu đúng</div>
+      </div>
+    </div>
+
+    <div class="info-box gold reveal" style="margin-top:2rem;">
+      
+      <div class="info-content">
+        <p>
+          <strong>Nhận Định Marxist về AI:</strong> AI cung cấp lý thuyết.
+          Nhưng chân lý chỉ được xác nhận khi bạn <em>áp dụng, thảo luận, và kiểm nghiệm</em> —
+          đó là thực tiễn học tập của bạn.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== LIMITATIONS ======================== -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Tư Duy Phê Phán</div>
+      <h2 class="section-title">Giới Hạn Của AI Trong Triết Học</h2>
+      <p class="section-subtitle">
+        Theo tinh thần Marx — không có công cụ nào hoàn hảo. Nhận ra giới hạn để dùng đúng cách.
+      </p>
+    </div>
+
+    <ul class="limit-list reveal">
+      <li class="limit-item">
+        
+        <div class="limit-content">
+          <h4>AI Không Có "Thực Tiễn"</h4>
+          <p>AI không trải qua thực tiễn xã hội — nó chỉ mô hình hóa văn bản từ internet.
+          Theo Marx, đây là hạn chế căn bản: "chân lý" của AI chưa qua kiểm nghiệm thực tiễn sống động.</p>
+        </div>
+      </li>
+      <li class="limit-item">
+        
+        <div class="limit-content">
+          <h4>Có Thể "Tự Tin Sai" (Hallucination)</h4>
+          <p>AI đôi khi đưa ra thông tin sai với sự tự tin cao. Khi học triết học,
+          luôn kiểm tra các tên tác giả, năm xuất bản, và trích dẫn với nguồn gốc rõ ràng.</p>
+        </div>
+      </li>
+      <li class="limit-item">
+        
+        <div class="limit-content">
+          <h4>Câu Trả Lời Quá "Trung Lập"</h4>
+          <p>AI thường tránh đưa ra quan điểm quyết đoán. Triết học cần sự cam kết với một lập trường —
+          AI có thể giúp bạn <em>thấy</em> các góc độ nhưng không thể <em>quyết định thay</em> bạn.</p>
+        </div>
+      </li>
+      <li class="limit-item">
+        
+        <div class="limit-content">
+          <h4>Nguy Cơ Phụ Thuộc Thụ Động</h4>
+          <p>Nếu chỉ hỏi AI và copy câu trả lời — đó là "duy vật thụ động" theo Marx.
+          Bạn cần chủ động suy nghĩ, phản biện, và tự xây dựng hiểu biết của mình.</p>
+        </div>
+      </li>
+      <li class="limit-item">
+        
+        <div class="limit-content">
+          <h4>Thiếu Ngữ Cảnh Văn Hóa Lịch Sử</h4>
+          <p>Triết học Marx gắn chặt với lịch sử Châu Âu thế kỷ 19.
+          AI có thể thiếu hiểu biết về bối cảnh xã hội-lịch sử cụ thể của Việt Nam và ứng dụng địa phương.</p>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Comparison table -->
+    <div class="section-header reveal" style="text-align:left;margin-top:3rem;margin-bottom:1.5rem;">
+      <div class="section-tag">So Sánh</div>
+      <h3 class="section-title" style="font-size:1.3rem;">AI vs. Nghiên Cứu Truyền Thống</h3>
+    </div>
+
+    <div class="ai-compare reveal">
+      <div class="ai-compare-header">
+        <div class="ai-compare-col-h muted">Tiêu Chí</div>
+        <div class="ai-compare-col-h gold">Dùng AI Hỗ Trợ</div>
+        <div class="ai-compare-col-h muted">Chỉ Dùng Tài Liệu Truyền Thống</div>
+      </div>
+      <div class="ai-compare-row">
+        <div class="ai-compare-cell"><strong>Tốc độ tra cứu</strong></div>
+        <div class="ai-compare-cell pos"> Rất nhanh (giây)</div>
+        <div class="ai-compare-cell neg"> Chậm hơn (giờ)</div>
+      </div>
+      <div class="ai-compare-row">
+        <div class="ai-compare-cell"><strong>Độ chính xác</strong></div>
+        <div class="ai-compare-cell neg"> Cần kiểm chứng</div>
+        <div class="ai-compare-cell pos"> Đáng tin (nguồn học thuật)</div>
+      </div>
+      <div class="ai-compare-row">
+        <div class="ai-compare-cell"><strong>Tương tác / hỏi đáp</strong></div>
+        <div class="ai-compare-cell pos"> Hỏi tùy ý, không giới hạn</div>
+        <div class="ai-compare-cell neg"> Hạn chế (giáo viên bận)</div>
+      </div>
+      <div class="ai-compare-row">
+        <div class="ai-compare-cell"><strong>Chiều sâu tư duy</strong></div>
+        <div class="ai-compare-cell neg"> Dễ thụ động nếu không chủ động</div>
+        <div class="ai-compare-cell pos"> Đòi hỏi tư duy sâu hơn</div>
+      </div>
+      <div class="ai-compare-row">
+        <div class="ai-compare-cell"><strong>Ví dụ minh họa</strong></div>
+        <div class="ai-compare-cell pos"> Phong phú, đa dạng</div>
+        <div class="ai-compare-cell neg"> Giới hạn trong sách</div>
+      </div>
+      <div class="ai-compare-row">
+        <div class="ai-compare-cell"><strong>Kết luận</strong></div>
+        <div class="ai-compare-cell" style="color:var(--accent-gold);"> Dùng để hỗ trợ & khởi đầu</div>
+        <div class="ai-compare-cell" style="color:var(--accent-gold);"> Dùng để đào sâu & xác nhận</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== MARX + AI PARADOX ======================== -->
+<section class="section" style="background:var(--bg-secondary);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Nghịch Lý Thú Vị</div>
+      <h2 class="section-title">Nếu Marx Sống Trong Kỷ Nguyên AI...</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        
+        <h3 class="card-title">Ông Sẽ Hỏi</h3>
+        <p class="card-text">
+          <em>"AI có thể 'suy nghĩ' về chân lý không? Hay nó chỉ là phản chiếu
+          thống kê của ngôn ngữ con người — không có thực tiễn, không có chân lý thực sự?"</em>
+        </p>
+      </div>
+
+      <div class="card reveal reveal-delay-1">
+        
+        <h3 class="card-title">Ông Sẽ Phân Tích</h3>
+        <p class="card-text">
+          AI là sản phẩm của <strong>lao động xã hội hóa</strong> — tích lũy từ hàng tỉ
+          văn bản do con người tạo ra. Theo Marx, nó là hiện thân của "lao động bất động" (dead labour)
+          được vật hóa trong máy móc.
+        </p>
+      </div>
+
+      <div class="card reveal reveal-delay-2">
+        
+        <h3 class="card-title">Ông Sẽ Kết Luận</h3>
+        <p class="card-text">
+          <em>"AI hữu ích nếu giúp con người hành động và cải tạo thế giới tốt hơn.
+          Nhưng nếu AI chỉ thay thế tư duy chủ động của con người — đó là sự tha hóa
+          (alienation) mới của thời đại."</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top:2rem;">
+      <p>
+        "Công cụ không phán xét — con người mới phán xét.
+        Dùng AI như thợ dùng búa: <strong>búa không xây nhà, thợ mới xây nhà</strong>.
+        AI không tạo ra chân lý — thực tiễn của bạn mới làm điều đó."
+      </p>
+      <cite>— Diễn giải triết học từ tư tưởng Marx trong kỷ nguyên số</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SAMPLE PROMPTS ======================== -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Mẫu Prompt Học Tập</div>
+      <h2 class="section-title">Prompt Hiệu Quả Cho Môn MLN111</h2>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <h3 class="content-subheading" style="font-family:'Inter',sans-serif;font-size:0.85rem;color:var(--text-secondary);font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">Prompt Giải Thích</h3>
+        <div class="quote-block" style="margin:0;">
+          <p style="font-size:0.875rem;">"Giải thích nhận định của Marx trong Luận Đề II về Feuerbach bằng 3 cấp độ: (1) cho học sinh lớp 10, (2) cho sinh viên đại học, (3) cho nhà nghiên cứu triết học."</p>
+        </div>
+        <div class="quote-block" style="margin:0;">
+          <p style="font-size:0.875rem;">"Đưa ra 5 ví dụ cụ thể từ cuộc sống hiện đại minh họa cho câu 'thực tiễn là tiêu chuẩn của chân lý' của Marx."</p>
+        </div>
+        <div class="quote-block" style="margin:0;">
+          <p style="font-size:0.875rem;">"So sánh quan điểm về chân lý của Plato, Kant, Feuerbach và Marx trên một bảng so sánh rõ ràng."</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <h3 class="content-subheading" style="font-family:'Inter',sans-serif;font-size:0.85rem;color:var(--text-secondary);font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">Prompt Kiểm Tra</h3>
+        <div class="quote-block" style="margin:0;">
+          <p style="font-size:0.875rem;">"Hãy đóng vai giáo viên MLN111 và ra cho tôi 5 câu hỏi trắc nghiệm về Luận Đề Feuerbach, kèm đáp án và giải thích."</p>
+        </div>
+        <div class="quote-block" style="margin:0;">
+          <p style="font-size:0.875rem;">"Tôi sẽ giải thích khái niệm 'thực tiễn' theo Marx. Hãy nhận xét xem tôi hiểu đúng hay sai: [giải thích của bạn]."</p>
+        </div>
+        <div class="quote-block" style="margin:0;">
+          <p style="font-size:0.875rem;">"Đặt 3 câu hỏi khó theo kiểu Socrates để kiểm tra hiểu biết của tôi về vai trò của thực tiễn trong nhận thức luận Marxist."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer class="footer">
+  <div class="footer-brand"> Triết Học Marx</div>
+  <p class="footer-text">
+    Trang web học thuật phục vụ môn Triết học Mác – Lênin (MLN111). Sử dụng AI có trách nhiệm.
+  </p>
+  <div class="footer-links">
+    <a href="index.html">Trang Chủ</a>
+    <a href="content.html">Nội Dung</a>
+    <a href="ai-usage.html">AI & Triết Học</a>
+  </div>
+  <p class="footer-copy">© 2025 · MLN111 · AI-Assisted Philosophy Learning</p>
+</footer>
+
+</div><!-- end page-wrapper -->
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Intersection observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+
+  // Set prompt into input
+  function setPrompt(text) {
+    document.getElementById('chatInput').value = text;
+    document.getElementById('chatInput').focus();
+    document.getElementById('chatInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // AI responses database
+  const responses = {
+    default: [
+      "Đây là một câu hỏi thú vị về triết học Marx! Theo Luận Đề II về Feuerbach, câu trả lời không nằm ở lý thuyết mà ở thực tiễn. Hãy vào trang <strong>Nội Dung</strong> để tìm hiểu chi tiết hơn nhé.",
+      "Marx sẽ nói rằng: <em>'Câu trả lời cho câu hỏi này không phải là tranh luận lý thuyết — hãy thực hành và kiểm nghiệm!'</em> Để hiểu sâu hơn, hãy khám phá phần Phân Tích Nội Dung.",
+    ],
+    thực_tiễn: "Theo Marx, <strong>thực tiễn</strong> là hoạt động vật chất có mục đích của con người nhằm cải tạo thế giới. Nó khác với 'kinh nghiệm' thông thường ở chỗ: thực tiễn mang tính <em>chủ động, có ý thức và cải biến thế giới</em> — không chỉ quan sát. Ba hình thức chính: (1) Sản xuất vật chất, (2) Đấu tranh chính trị-xã hội, (3) Thực nghiệm khoa học.",
+    feuerbach: "Marx phê phán Feuerbach vì tuy là nhà <strong>duy vật</strong> (thừa nhận vật chất tồn tại độc lập), nhưng Feuerbach vẫn <em>thụ động</em> — chỉ quan sát, không cải tạo. Marx nói: triết học không chỉ để <em>giải thích</em> thế giới mà phải <em>thay đổi</em> nó (Luận Đề XI). Feuerbach thiếu quan điểm thực tiễn cách mạng.",
+    chân_lý: "Trong triết học Marxist, <strong>chân lý khách quan</strong> có 3 tính chất: (1) <em>Tính khách quan</em> — không phụ thuộc vào ý muốn con người; (2) <em>Tính tương đối - tuyệt đối</em> — đúng trong điều kiện nhất định, được bổ sung qua thực tiễn; (3) <em>Tính cụ thể - lịch sử</em> — gắn với hoàn cảnh cụ thể.",
+    y_học: "Ví dụ tuyệt vời! Trong y học, lý thuyết về vaccine mRNA tồn tại từ thập niên 1990. Nhưng 'chân lý' của nó chỉ được xác nhận khi vaccine COVID-19 được thử nghiệm trên hàng trăm triệu người và cho kết quả đo được — <em>đó là thực tiễn kiểm nghiệm chân lý</em> đúng theo Marx.",
+    ai: "Câu hỏi rất sâu sắc! Theo tinh thần Marx: AI chỉ xử lý ngôn ngữ con người — nó không có <em>thực tiễn sống động</em>. AI có thể nói về chân lý nhưng không 'sống' trong thực tiễn xã hội. Do đó, câu trả lời của AI về 'chân lý' chưa phải chân lý Marxist cho đến khi <em>bạn — người học — kiểm nghiệm nó qua thực tiễn học tập và ứng dụng</em>.",
+    ba_hình_thức: "Ba hình thức thực tiễn theo Marx:<br><br> <strong>Sản xuất vật chất</strong> — cơ bản nhất: lao động sản xuất của cải (nông dân trồng lúa, công nhân sản xuất hàng hóa).<br><br> <strong>Đấu tranh chính trị-xã hội</strong> — cao cấp nhất: cách mạng, phong trào, thay đổi nhà nước và quan hệ giai cấp.<br><br> <strong>Thực nghiệm khoa học</strong> — đặc thù nhất: thí nghiệm kiểm chứng giả thuyết trong phòng lab hoặc thực địa.",
+  };
+
+  function getBotResponse(msg) {
+    const lower = msg.toLowerCase();
+    if (lower.includes('thực tiễn') || lower.includes('thuc tien')) return responses.thực_tiễn;
+    if (lower.includes('feuerbach')) return responses.feuerbach;
+    if (lower.includes('chân lý') || lower.includes('chan ly') || lower.includes('objective truth')) return responses.chân_lý;
+    if (lower.includes('y học') || lower.includes('vaccine') || lower.includes('bệnh')) return responses.y_học;
+    if (lower.includes('ai') || lower.includes('trí tuệ nhân tạo') || lower.includes('kỷ nguyên')) return responses.ai;
+    if (lower.includes('ba hình thức') || lower.includes('3 hình thức') || lower.includes('hình thức')) return responses.ba_hình_thức;
+    return responses.default[Math.floor(Math.random() * responses.default.length)];
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const messages = document.getElementById('chatMessages');
+
+    // User message
+    const userDiv = document.createElement('div');
+    userDiv.className = 'msg user';
+    userDiv.innerHTML = `<div class="msg-avatar user-av"></div><div class="msg-bubble">${msg}</div>`;
+    messages.appendChild(userDiv);
+    input.value = '';
+    messages.scrollTop = messages.scrollHeight;
+
+    // Typing indicator
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'msg ai';
+    typingDiv.innerHTML = `
+      <div class="msg-avatar ai">M</div>
+      <div class="msg-bubble">
+        <div class="typing-dots"></div>
+      </div>`;
+    messages.appendChild(typingDiv);
+    messages.scrollTop = messages.scrollHeight;
+
+    // AI response after delay
+    setTimeout(() => {
+      messages.removeChild(typingDiv);
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'msg ai';
+      aiDiv.innerHTML = `<div class="msg-avatar ai">M</div><div class="msg-bubble">${getBotResponse(msg)}</div>`;
+      messages.appendChild(aiDiv);
+      messages.scrollTop = messages.scrollHeight;
+    }, 1200 + Math.random() * 800);
+  }
+
+  // Enter key to send
+  document.getElementById('chatInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+</script>
+</body>
+</html>

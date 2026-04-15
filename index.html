@@ -1,0 +1,706 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triết Học Marx — Thực Tiễn & Chân Lý</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ---- Home-specific ---- */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-red));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border);
+      background: var(--bg-hover);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), var(--shadow-gold);
+    }
+
+    .pillar-card:hover::before { transform: scaleX(1); }
+
+    .pillar-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent-gold-dim);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+
+    .pillar-card:hover .pillar-number {
+      color: rgba(201,168,76,0.35);
+    }
+
+    .pillar-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Big quote section */
+    .big-quote-section {
+      padding: 5rem 2rem;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .big-quote-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .big-quote-icon {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--accent-gold);
+      opacity: 0.2;
+      line-height: 0.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .big-quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .big-quote-vi {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .big-quote-src {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    /* Compare cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .compare-vs { display: none; }
+    }
+
+    .compare-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .compare-card.negative { border-top: 2px solid #c0392b; }
+    .compare-card.positive { border-top: 2px solid #c9a84c; }
+
+    .compare-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .compare-card.negative h3 { color: #e74c3c; }
+    .compare-card.positive h3 { color: var(--accent-gold); }
+
+    .compare-list { list-style: none; }
+
+    .compare-list li {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      line-height: 1.5;
+    }
+
+    .compare-list li:last-child { border-bottom: none; }
+
+    .compare-list li span { flex-shrink: 0; font-size: 0.85rem; }
+
+    .compare-vs {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Marx portrait */
+    .portrait-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .portrait-section { grid-template-columns: 1fr; }
+    }
+
+    .portrait-box {
+      aspect-ratio: 3/4;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .portrait-svg {
+      width: 60%;
+      opacity: 0.85;
+    }
+
+    /* Timeline horizontal */
+    .h-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .h-timeline-item {
+      background: var(--bg-card);
+      padding: 1.5rem 1.25rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .h-timeline-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .h-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .h-event {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .h-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* CTA section */
+    .cta-section {
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 3.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .cta-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======================== NAVBAR ======================== -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    
+    <span class="brand-text">Triết Học Marx</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active"> Trang Chủ</a></li>
+    <li><a href="content.html"> Nội Dung</a></li>
+    <li><a href="ai-usage.html"> AI & Triết Học</a></li>
+  </ul>
+</nav>
+
+<!-- ======================== HERO ======================== -->
+<div class="page-wrapper">
+<section class="hero">
+  <div class="particles" id="particles"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">
+      
+      <span>Triết Học Marxist — Nhận Thức Luận</span>
+    </div>
+
+    <h1 class="hero-quote">
+      <span class="quote-mark">"</span>
+      The question whether objective truth can be attributed to human thinking
+      is not a question of theory but is a <em>practical question</em>.
+      <span class="quote-mark">"</span>
+    </h1>
+
+    <p class="hero-author">
+      — Karl Marx <span>· Luận Đề Thứ Hai về Feuerbach, 1845</span>
+    </p>
+
+    <p class="hero-desc">
+      Chân lý không được tìm thấy trong những suy luận trừu tượng,
+      mà được kiểm nghiệm và chứng minh qua <strong class="highlight-text">thực tiễn</strong>
+      — hành động, lao động, và cuộc sống thực của con người.
+    </p>
+
+    <div class="hero-actions">
+      <a href="content.html" class="btn-primary">
+         Khám Phá Nội Dung
+      </a>
+      <a href="#overview" class="btn-outline">
+         Tìm Hiểu Thêm
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== STATS ======================== -->
+<div class="stats-row" style="max-width:900px;margin:0 auto;padding:0 2rem;">
+  <div class="stat-item reveal">
+    <div class="stat-num">1845</div>
+    <div class="stat-label">Năm Karl Marx viết Luận Đề về Feuerbach</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">11</div>
+    <div class="stat-label">Luận Đề ngắn gọn nhưng cực kỳ sâu sắc</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Thành phần cốt lõi của thực tiễn</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num"></div>
+    <div class="stat-label">Ảnh hưởng tới tư duy triết học hiện đại</div>
+  </div>
+</div>
+
+<!-- ======================== BIG QUOTE ======================== -->
+<section class="big-quote-section" id="overview">
+  <div class="big-quote-wrap">
+    <div class="big-quote-icon">"</div>
+    <p class="big-quote-text reveal">
+      The question whether objective truth can be attributed to human thinking
+      is not a question of theory but is a practical question.
+    </p>
+    <p class="big-quote-vi reveal">
+      "Câu hỏi liệu tư duy của con người có thể đạt đến chân lý khách quan hay không — đó không phải là câu hỏi của lý thuyết,
+      mà là câu hỏi của <strong>thực tiễn</strong>."
+    </p>
+    <p class="big-quote-src reveal">— Karl Marx · Luận Đề Thứ Hai về Feuerbach (Theses on Feuerbach, II) · 1845</p>
+    <div class="divider divider-center" style="width:80px; margin-top:2rem;"></div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin-top:1rem;" class="reveal">
+      Đây là câu nói nền tảng của Chủ nghĩa duy vật biện chứng — khẳng định <em>thực tiễn là tiêu chuẩn của chân lý</em>.
+    </p>
+  </div>
+</section>
+
+<!-- ======================== 3 PILLARS ======================== -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Ba Trụ Cột</div>
+      <h2 class="section-title">Những Khái Niệm Cốt Lõi</h2>
+      <p class="section-subtitle">Để hiểu nhận định của Marx, chúng ta cần nắm vững ba khái niệm nền tảng</p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <div class="pillar-number">01</div>
+        
+        <h3 class="pillar-title">Chân Lý Khách Quan</h3>
+        <p class="pillar-desc">
+          Chân lý tồn tại độc lập với ý thức chủ quan của con người. Nó phản ánh
+          đúng bản chất, quy luật của thế giới vật chất — không phụ thuộc vào quan điểm
+          hay mong muốn cá nhân.
+        </p>
+      </div>
+
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-number">02</div>
+        
+        <h3 class="pillar-title">Thực Tiễn</h3>
+        <p class="pillar-desc">
+          Hoạt động vật chất có mục đích của con người nhằm cải tạo thế giới.
+          Gồm: <strong style="color:var(--text-primary)">sản xuất vật chất</strong>,
+          <strong style="color:var(--text-primary)">đấu tranh chính trị-xã hội</strong>,
+          và <strong style="color:var(--text-primary)">thực nghiệm khoa học</strong>.
+        </p>
+      </div>
+
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-number">03</div>
+        
+        <h3 class="pillar-title">Tiêu Chuẩn Chân Lý</h3>
+        <p class="pillar-desc">
+          Thực tiễn là tiêu chuẩn duy nhất để kiểm định chân lý. Một nhận thức được
+          gọi là đúng khi nó được xác minh qua hoạt động thực tế, cho kết quả phù hợp
+          với dự đoán.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== MARX BIOGRAPHY ======================== -->
+<section class="section" style="background:var(--bg-secondary);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+  <div class="section-inner">
+    <div class="portrait-section">
+      <div class="reveal">
+        <div class="portrait-box">
+          <!-- SVG portrait of Marx (stylized) -->
+          <svg class="portrait-svg" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <rect x="60" y="180" width="80" height="70" rx="8" fill="#1a1a2e"/>
+            <!-- Neck -->
+            <rect x="88" y="155" width="24" height="30" fill="#8b6914"/>
+            <!-- Head -->
+            <ellipse cx="100" cy="130" rx="42" ry="50" fill="#8b6914"/>
+            <!-- Hair top -->
+            <path d="M58 110 Q65 70 100 65 Q135 70 142 110 Q130 85 100 82 Q70 85 58 110Z" fill="#1a0a0a"/>
+            <!-- Beard -->
+            <path d="M65 155 Q75 175 100 180 Q125 175 135 155 Q120 165 100 167 Q80 165 65 155Z" fill="#1a0a0a"/>
+            <!-- Side hair / beard full -->
+            <path d="M58 120 Q52 145 58 165 Q65 172 75 170 Q65 160 63 140 Q62 125 65 115Z" fill="#1a0a0a"/>
+            <path d="M142 120 Q148 145 142 165 Q135 172 125 170 Q135 160 137 140 Q138 125 135 115Z" fill="#1a0a0a"/>
+            <!-- Mustache -->
+            <path d="M83 145 Q92 150 100 148 Q108 150 117 145 Q108 142 100 143 Q92 142 83 145Z" fill="#1a0a0a"/>
+            <!-- Eyes -->
+            <ellipse cx="85" cy="120" rx="6" ry="5" fill="#1a0a0a"/>
+            <ellipse cx="115" cy="120" rx="6" ry="5" fill="#1a0a0a"/>
+            <circle cx="87" cy="119" r="2" fill="#fff" opacity="0.6"/>
+            <circle cx="117" cy="119" r="2" fill="#fff" opacity="0.6"/>
+            <!-- Collar / tie -->
+            <path d="M80 180 L100 210 L120 180 L112 175 L100 190 L88 175Z" fill="#c9a84c" opacity="0.8"/>
+            <!-- Coat lapels -->
+            <path d="M60 180 L80 180 L88 175 L100 190 L80 240 L60 240Z" fill="#22264a"/>
+            <path d="M140 180 L120 180 L112 175 L100 190 L120 240 L140 240Z" fill="#22264a"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="section-tag">Karl Marx</div>
+        <h2 class="section-title" style="text-align:left;margin-bottom:1rem;">Nhà Triết Học,<br>Kinh Tế Học & Cách Mạng</h2>
+        <div class="divider"></div>
+        <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.8;margin-bottom:1.5rem;">
+          Karl Marx (1818–1883) là một trong những nhà tư tưởng có ảnh hưởng nhất trong lịch sử.
+          Ông kết hợp triết học Hegel, Kinh tế học chính trị người Anh, và Chủ nghĩa xã hội Pháp để
+          tạo ra một hệ thống triết học hoàn toàn mới.
+        </p>
+
+        <div class="h-timeline">
+          <div class="h-timeline-item">
+            <div class="h-year">1818</div>
+            <div class="h-event">Sinh tại Trier</div>
+            <div class="h-desc">Đức, gia đình tầng lớp trung lưu gốc Do Thái</div>
+          </div>
+          <div class="h-timeline-item">
+            <div class="h-year">1841</div>
+            <div class="h-event">Tiến sĩ Triết học</div>
+            <div class="h-desc">Đại học Jena, luận văn về triết học Hy Lạp cổ đại</div>
+          </div>
+          <div class="h-timeline-item">
+            <div class="h-year">1845</div>
+            <div class="h-event">Luận Đề Feuerbach</div>
+            <div class="h-desc">Bản nháp, xuất bản 1888 sau khi ông mất</div>
+          </div>
+          <div class="h-timeline-item">
+            <div class="h-year">1848</div>
+            <div class="h-event">Tuyên Ngôn ĐCS</div>
+            <div class="h-desc">Cùng Engels viết tác phẩm lịch sử thay đổi thế giới</div>
+          </div>
+          <div class="h-timeline-item">
+            <div class="h-year">1867</div>
+            <div class="h-event">Tư Bản Luận</div>
+            <div class="h-desc">Das Kapital — phân tích kinh tế tư bản chủ nghĩa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SO SÁNH ======================== -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Sự Đối Lập</div>
+      <h2 class="section-title">Quan Điểm Trước & Sau Marx</h2>
+      <p class="section-subtitle">Marx đã lật ngược quan điểm triết học truyền thống về chân lý như thế nào?</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card negative reveal">
+        <h3> Quan Điểm Cũ<br><small style="font-size:0.8rem;font-weight:400;color:var(--text-muted)">Triết học thuần túy lý thuyết</small></h3>
+        <ul class="compare-list">
+          <li><span>—</span> Chân lý được tìm ra bằng suy luận thuần túy trong đầu óc</li>
+          <li><span>—</span> Tư duy con người có thể tự mình xác định đúng sai</li>
+          <li><span>—</span> Triết học "ngồi im" quan sát thế giới từ xa</li>
+          <li><span>—</span> Tách biệt giữa lý luận & thực tiễn</li>
+          <li><span>—</span> Feuerbach: Duy vật nhưng vẫn thụ động, chưa cải tạo</li>
+        </ul>
+      </div>
+
+      <div class="compare-vs"></div>
+
+      <div class="compare-card positive reveal">
+        <h3> Quan Điểm Marx<br><small style="font-size:0.8rem;font-weight:400;color:var(--text-muted)">Triết học hành động</small></h3>
+        <ul class="compare-list">
+          <li><span>+</span> Chân lý phải được kiểm nghiệm qua <strong>thực tiễn cụ thể</strong></li>
+          <li><span>+</span> Tư duy chỉ có giá trị khi gắn với hoạt động vật chất</li>
+          <li><span>+</span> Triết học phải <strong>cải tạo thế giới</strong>, không chỉ giải thích</li>
+          <li><span>+</span> Lý luận và thực tiễn thống nhất biện chứng</li>
+          <li><span>+</span> Thực tiễn = tiêu chuẩn khách quan, phổ quát nhất</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box gold reveal" style="margin-top:2rem;">
+      
+      <div class="info-content">
+        <p>
+          <strong>Ví dụ minh họa:</strong> Bạn nghe ai đó nói "Loại phân bón X sẽ giúp lúa cho năng suất cao hơn 30%."
+          Theo Marx, câu hỏi này chỉ có thể trả lời khi bạn <strong>thực sự ra đồng, bón phân, và quan sát kết quả</strong>
+          — không thể chỉ ngồi suy luận về hóa học trong đầu.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 3 THÀNH PHẦN THỰC TIỄN ======================== -->
+<section class="section" style="background:var(--bg-secondary);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Thực Tiễn Là Gì?</div>
+      <h2 class="section-title">Ba Hình Thức Thực Tiễn Cơ Bản</h2>
+      <p class="section-subtitle">Marx xác định thực tiễn qua ba lĩnh vực hoạt động của con người</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        
+        <h3 class="card-title">1. Sản Xuất Vật Chất</h3>
+        <p class="card-text">
+          Lao động tạo ra của cải — nông nghiệp, công nghiệp, xây dựng.
+          Đây là hình thức thực tiễn <strong style="color:var(--text-primary)">cơ bản nhất</strong>,
+          nền tảng của mọi hoạt động xã hội.
+        </p>
+        <div class="info-box gold" style="margin-top:1rem;padding:0.75rem 1rem;">
+          <div class="info-icon" style="font-size:1rem;"></div>
+          <div class="info-content"><p style="font-size:0.8rem;">Ví dụ: Người nông dân kiểm nghiệm lý thuyết trồng trọt bằng cách thực sự gieo hạt và thu hoạch.</p></div>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-delay-1">
+        
+        <h3 class="card-title">2. Đấu Tranh Chính Trị - Xã Hội</h3>
+        <p class="card-text">
+          Hoạt động biến đổi quan hệ xã hội, nhà nước, giai cấp.
+          Đây là hình thức thực tiễn <strong style="color:var(--text-primary)">cao cấp nhất</strong>
+          vì tác động trực tiếp đến cấu trúc xã hội.
+        </p>
+        <div class="info-box gold" style="margin-top:1rem;padding:0.75rem 1rem;">
+          <div class="info-icon" style="font-size:1rem;"></div>
+          <div class="info-content"><p style="font-size:0.8rem;">Ví dụ: Cách mạng Nga 1917 kiểm nghiệm lý thuyết Marxist về sự thay thế chủ nghĩa tư bản.</p></div>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-delay-2">
+        
+        <h3 class="card-title">3. Thực Nghiệm Khoa Học</h3>
+        <p class="card-text">
+          Nghiên cứu, thí nghiệm, quan sát để kiểm chứng các giả thuyết.
+          Đây là hình thức thực tiễn <strong style="color:var(--text-primary)">đặc thù nhất</strong>
+          trong nhận thức khoa học.
+        </p>
+        <div class="info-box gold" style="margin-top:1rem;padding:0.75rem 1rem;">
+          <div class="info-icon" style="font-size:1rem;"></div>
+          <div class="info-content"><p style="font-size:0.8rem;">Ví dụ: Newton kiểm nghiệm lý thuyết hấp dẫn bằng thực nghiệm, không chỉ bằng suy luận toán học.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== CTA ======================== -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <div class="section-tag">Tiếp Theo</div>
+    <h2 class="cta-title">Đi Sâu Vào Nội Dung</h2>
+    <p class="cta-text">
+      Khám phá phân tích chi tiết về nhận định của Marx, các ví dụ minh họa từ đời thực,
+      và ứng dụng của triết học này trong thế giới hiện đại.
+    </p>
+    <div class="cta-btns">
+      <a href="content.html" class="btn-primary"> Nghiên Cứu Nội Dung</a>
+      <a href="ai-usage.html" class="btn-outline"> AI & Triết Học</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer class="footer">
+  <div class="footer-brand"> Triết Học Marx</div>
+  <p class="footer-text">
+    Trang web được xây dựng nhằm mục đích học thuật, phục vụ môn học
+    Triết học Mác – Lênin (MLN111).
+  </p>
+  <div class="footer-links">
+    <a href="index.html">Trang Chủ</a>
+    <a href="content.html">Nội Dung</a>
+    <a href="ai-usage.html">AI & Triết Học</a>
+  </div>
+  <p class="footer-copy">© 2025 · MLN111 · Triết Học Marxist — Nhận Thức Luận</p>
+</footer>
+
+</div><!-- end page-wrapper -->
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate concept bars if present
+        entry.target.querySelectorAll('.concept-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+
+  // Particle background
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      animation-duration: ${6 + Math.random() * 10}s;
+      animation-delay: ${Math.random() * 8}s;
+      width: ${1 + Math.random() * 2}px;
+      height: ${1 + Math.random() * 2}px;
+    `;
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>

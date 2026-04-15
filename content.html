@@ -1,0 +1,1198 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nội Dung — Triết Học Marx</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ---- Content page specific ---- */
+    .content-main h2.content-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      line-height: 1.25;
+      scroll-margin-top: 90px;
+    }
+
+    .content-main h2.content-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    .content-main h3.content-subheading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 1.75rem 0 0.6rem;
+      color: var(--accent-gold);
+    }
+
+    .content-main p.content-para {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .content-main strong { color: var(--text-primary); }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin: 3rem 0;
+    }
+
+    /* Keyword highlight */
+    .kw {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Example card */
+    .example-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-hover) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin: 1.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .example-card::before {
+      content: '';
+      position: absolute;
+      top: 1rem; right: 1.25rem;
+      font-size: 1.5rem;
+      opacity: 0.25;
+    }
+
+    .example-card-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: var(--accent-gold-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .example-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .example-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .example-card .result {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: rgba(201,168,76,0.08);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    /* Visual diagram */
+    .diagram-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .diagram-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .diagram-node {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      min-width: 130px;
+      text-align: center;
+    }
+
+    .diagram-node.gold {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-dim);
+    }
+
+    .diagram-node-icon { font-size: 1.4rem; margin-bottom: 0.3rem; }
+
+    .diagram-node-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .diagram-node-sub {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .diagram-arrow {
+      font-size: 1.5rem;
+      color: var(--accent-gold);
+      padding: 0 0.75rem;
+    }
+
+    /* Quiz section */
+    .quiz-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .quiz-question {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--border);
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .quiz-option.correct {
+      border-color: #34d399;
+      background: rgba(52,211,153,0.08);
+      color: #34d399;
+    }
+
+    .quiz-option.wrong {
+      border-color: #e74c3c;
+      background: rgba(231,76,60,0.08);
+      color: #e74c3c;
+    }
+
+    .quiz-option-bullet {
+      width: 28px; height: 28px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .quiz-option:hover .quiz-option-bullet,
+    .quiz-option.correct .quiz-option-bullet {
+      border-color: currentColor;
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; animation: fadeIn 0.4s; }
+    .quiz-feedback.correct-fb { background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); color: #34d399; }
+    .quiz-feedback.wrong-fb { background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); color: #e74c3c; }
+
+    /* Progress tracker */
+    .reading-progress {
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      height: 2px;
+      background: transparent;
+      z-index: 999;
+    }
+
+    .reading-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-red));
+      width: 0;
+      transition: width 0.1s linear;
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .callout.key { border-left: 3px solid var(--accent-gold); }
+    .callout.warn { border-left: 3px solid #e74c3c; }
+    .callout.note { border-left: 3px solid #3b82f6; }
+
+    .callout-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+    .callout-body h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .callout-body p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead th {
+      background: var(--bg-card);
+      padding: 0.9rem 1.25rem;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    tbody td {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr:hover td {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    /* Concept map visual */
+    .map-center {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .map-center-node {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(139,32,32,0.15));
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius);
+      padding: 1.25rem 2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+    }
+
+    .map-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .map-branch {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      position: relative;
+    }
+
+    .map-branch::before {
+      content: '';
+      position: absolute;
+      top: -1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 1rem;
+      background: var(--border);
+    }
+
+    .map-branch h5 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .map-branch p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Reading progress -->
+<div class="reading-progress">
+  <div class="reading-bar" id="readingBar"></div>
+</div>
+
+<!-- ======================== NAVBAR ======================== -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    
+    <span class="brand-text">Triết Học Marx</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"> Trang Chủ</a></li>
+    <li><a href="content.html" class="active"> Nội Dung</a></li>
+    <li><a href="ai-usage.html"> AI & Triết Học</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+
+<!-- ======================== PAGE HERO ======================== -->
+<div class="page-hero">
+  <div class="section-tag" style="margin-bottom:0.75rem;">Phân Tích Chuyên Sâu</div>
+  <h1>"Thực Tiễn Là Tiêu Chuẩn<br>Của Chân Lý"</h1>
+  <p>
+    Phân tích toàn diện nhận định của Karl Marx trong Luận Đề II về Feuerbach —
+    từ bối cảnh lịch sử đến ứng dụng thực tiễn trong thế giới hiện đại.
+  </p>
+</div>
+
+<!-- ======================== CONTENT LAYOUT ======================== -->
+<div class="content-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-nav__title">Mục Lục</div>
+    <ul class="sidebar-nav__list">
+      <li><a href="#section-boi-canh" id="link-boi-canh">01. Bối Cảnh Ra Đời</a></li>
+      <li><a href="#section-phan-tich" id="link-phan-tich">02. Phân Tích Câu Trích</a></li>
+      <li><a href="#section-thuc-tien" id="link-thuc-tien">03. Thực Tiễn Là Gì?</a></li>
+      <li><a href="#section-chan-ly" id="link-chan-ly">04. Chân Lý Khách Quan</a></li>
+      <li><a href="#section-tieu-chuan" id="link-tieu-chuan">05. Tiêu Chuẩn Chân Lý</a></li>
+      <li><a href="#section-vi-du" id="link-vi-du">06. Ví Dụ Minh Họa</a></li>
+      <li><a href="#section-y-nghia" id="link-y-nghia">07. Ý Nghĩa Hiện Đại</a></li>
+      <li><a href="#section-quiz" id="link-quiz">08. Kiểm Tra Kiến Thức</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content-main">
+
+    <!-- ---- 01. Bối cảnh ---- -->
+    <div id="section-boi-canh" class="reveal">
+      <h2 class="content-heading">01. Bối Cảnh Ra Đời của Luận Đề</h2>
+
+      <p class="content-para">
+        Năm <span class="kw">1845</span>, khi đang ở Brussels (Bỉ), Karl Marx viết
+        <em>Theses on Feuerbach</em> (Luận Đề về Feuerbach) — một tập ghi chú ngắn gồm
+        <strong>11 luận điểm</strong>, không phải để xuất bản ngay mà là tư liệu cá nhân.
+        Người bạn đồng hành Friedrich Engels đã công bố chúng vào năm 1888, năm năm sau khi Marx qua đời.
+      </p>
+
+      <p class="content-para">
+        Những luận điểm này được viết như một phản biện trực tiếp với triết học của
+        <span class="kw">Ludwig Feuerbach</span> — nhà duy vật lỗi lạc người Đức.
+        Feuerbach đã phê phán chủ nghĩa duy tâm của Hegel và quay lại vật chất,
+        nhưng theo Marx, ông vẫn dừng lại ở quan điểm thụ động
+        — <em>nhìn nhận thế giới thay vì cải tạo nó</em>.
+      </p>
+
+      <div class="timeline" style="margin:2rem 0;">
+        <div class="timeline-item">
+          <div class="timeline-year">1818</div>
+          <div class="timeline-title">Karl Marx chào đời</div>
+          <div class="timeline-text">Trier, Đức. Lớn lên trong giai đoạn Châu Âu đầy biến động cách mạng.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1838–1841</div>
+          <div class="timeline-title">Nghiên cứu Hegel tại Berlin</div>
+          <div class="timeline-text">Tiếp xúc sâu với triết học duy tâm biện chứng — cơ sở để sau này phê phán và lật ngược.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1843–1844</div>
+          <div class="timeline-title">Chuyển sang chủ nghĩa duy vật</div>
+          <div class="timeline-text">Ảnh hưởng bởi Feuerbach. Nhưng Marx nhận ra sự thiếu sót: Feuerbach chưa thấy vai trò của thực tiễn.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Mùa Xuân 1845</div>
+          <div class="timeline-title">Viết 11 Luận Đề về Feuerbach</div>
+          <div class="timeline-text">Trong đó Luận Đề II là nền tảng nhận thức luận: thực tiễn là tiêu chuẩn của chân lý.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1888</div>
+          <div class="timeline-title">Engels xuất bản Luận Đề</div>
+          <div class="timeline-text">Phụ lục trong cuốn <em>Ludwig Feuerbach và sự cáo chung của triết học cổ điển Đức</em>.</div>
+        </div>
+      </div>
+
+      <div class="quote-block">
+        <p>
+          "Các triết gia cho đến nay chỉ <em>giải thích</em> thế giới theo nhiều cách khác nhau;
+          vấn đề là <em>cải tạo</em> nó."
+        </p>
+        <cite>— Karl Marx · Luận Đề XI về Feuerbach (1845)</cite>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ---- 02. Phân tích câu trích ---- -->
+    <div id="section-phan-tich" class="reveal">
+      <h2 class="content-heading">02. Phân Tích Từng Phần Câu Trích</h2>
+
+      <div class="quote-block">
+        <p>
+          "The question whether <strong>objective truth</strong> can be attributed to human thinking
+          is not a question of <strong>theory</strong> but is a <strong>practical question</strong>."
+        </p>
+        <cite>— Karl Marx · Luận Đề II · Theses on Feuerbach, 1845</cite>
+      </div>
+
+      <p class="content-para">
+        Câu này gồm ba thành phần then chốt. Hãy giải mã từng phần:
+      </p>
+
+      <div class="tabs">
+        <div class="tab-list">
+          <button class="tab-btn active" data-tab="tab-truth">Chân Lý Khách Quan</button>
+          <button class="tab-btn" data-tab="tab-theory">Không Phải Lý Thuyết</button>
+          <button class="tab-btn" data-tab="tab-practice">Câu Hỏi Thực Tiễn</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-truth">
+          <h3 class="content-subheading"> "Objective Truth" — Chân Lý Khách Quan</h3>
+          <p class="content-para">
+            <span class="kw">Chân lý khách quan</span> là sự nhận thức phản ánh đúng bản chất,
+            quy luật vốn có của thế giới — tồn tại <strong>độc lập với ý thức con người</strong>.
+          </p>
+          <p class="content-para">
+            Marx đặt câu hỏi: <em>Liệu tư duy của chúng ta có thể đạt được chân lý thực sự
+            về thế giới khách quan không?</em> — không phải là câu hỏi nhàm chán trong trường học,
+            mà là câu hỏi có ý nghĩa sống còn cho hành động.
+          </p>
+          <div class="example-card">
+            <div class="example-card-tag">Ví Dụ</div>
+            <h4>Thuyết Trái Đất Quay Quanh Mặt Trời</h4>
+            <p>Copernicus đề xuất lý thuyết nhật tâm năm 1543. Nhưng đây là <em>chân lý khách quan</em> — nó đúng bất kể Giáo hội có muốn tin hay không. Vấn đề là: làm sao BIẾT nó đúng?  Chỉ qua quan sát và tính toán thực tế.</p>
+            <div class="result"> Nhận thức = đúng vì phản ánh thực tại vật chất, không phải vì ai đó tuyên bố.</div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-theory">
+          <h3 class="content-subheading"> "Not a Question of Theory" — Không Phải Lý Thuyết Suông</h3>
+          <p class="content-para">
+            Marx bác bỏ ý kiến rằng chân lý có thể được xác định bằng cách
+            <span class="kw">ngồi suy nghĩ, lý luận thuần túy</span> trong đầu óc.
+          </p>
+          <p class="content-para">
+            Đây là phê phán trực tiếp hai trường phái:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trường Phái</th>
+                  <th>Quan Điểm</th>
+                  <th>Vấn Đề Theo Marx</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Duy tâm (Hegel, Descartes)</strong></td>
+                  <td>Chân lý nằm trong ý thức, tư duy thuần túy</td>
+                  <td>Tách rời khỏi thực tại vật chất, không kiểm chứng được</td>
+                </tr>
+                <tr>
+                  <td><strong>Duy vật thụ động (Feuerbach)</strong></td>
+                  <td>Vật chất tồn tại, con người quan sát</td>
+                  <td>Chỉ quan sát, không hành động — không thể thay đổi hay kiểm nghiệm</td>
+                </tr>
+                <tr>
+                  <td><strong>Hoài nghi luận (Hume, Kant)</strong></td>
+                  <td>Không thể biết gì chắc chắn về thế giới</td>
+                  <td>Dẫn đến bất lực thực tiễn, không có cơ sở hành động</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-practice">
+          <h3 class="content-subheading"> "Practical Question" — Câu Hỏi Thực Tiễn</h3>
+          <p class="content-para">
+            Đây là trọng tâm của toàn bộ nhận định. Marx khẳng định:
+            <span class="kw">chỉ có thực tiễn mới có thể xác định liệu một nhận thức có đúng hay không</span>.
+          </p>
+          <div class="diagram-box">
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem;">Vòng Lặp Nhận Thức theo Marx</p>
+            <div class="diagram-flow">
+              <div class="diagram-node">
+                
+                <div class="diagram-node-label">Tư Duy</div>
+                <div class="diagram-node-sub">Lý thuyết / Giả thuyết</div>
+              </div>
+              <div class="diagram-arrow"></div>
+              <div class="diagram-node gold">
+                
+                <div class="diagram-node-label">Thực Tiễn</div>
+                <div class="diagram-node-sub">Hành động / Kiểm nghiệm</div>
+              </div>
+              <div class="diagram-arrow"></div>
+              <div class="diagram-node">
+                
+                <div class="diagram-node-label">Kết Quả</div>
+                <div class="diagram-node-sub">Đúng / Sai / Điều chỉnh</div>
+              </div>
+              <div class="diagram-arrow"></div>
+              <div class="diagram-node gold" style="border-color:var(--accent-red);">
+                
+                <div class="diagram-node-label">Chân Lý</div>
+                <div class="diagram-node-sub">Được xác nhận hoặc phủ nhận</div>
+              </div>
+            </div>
+          </div>
+          <div class="callout key">
+            
+            <div class="callout-body">
+              <h4>Kết Luận Quan Trọng</h4>
+              <p>Một lý thuyết chưa qua thực tiễn thì chưa được xác nhận là đúng hay sai — đó vẫn chỉ là <em>giả thuyết</em>. Thực tiễn biến tư duy thành chân lý (hoặc vạch ra sai lầm).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ---- 03. Thực tiễn ---- -->
+    <div id="section-thuc-tien" class="reveal">
+      <h2 class="content-heading">03. Thực Tiễn Là Gì?</h2>
+
+      <p class="content-para">
+        Trong triết học Marxist, <span class="kw">thực tiễn</span> không chỉ là "làm việc" hay "học hỏi từ kinh nghiệm".
+        Đó là <strong>hoạt động vật chất có mục đích, có ý thức của con người</strong> nhằm cải biến tự nhiên và xã hội.
+      </p>
+
+      <div class="accordion-item open" id="acc1">
+        <div class="accordion-header" onclick="toggleAccordion('acc1')">
+          <div class="accordion-title">
+            <span class="accordion-num">01</span>
+            Đặc Trưng của Thực Tiễn
+          </div>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            <p style="margin-bottom:0.75rem;"><strong>Thực tiễn có 4 đặc trưng cơ bản:</strong></p>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <h4>Tính vật chất - cảm tính</h4>
+                  <p>Thực tiễn là hoạt động diễn ra trong thế giới vật chất — không phải trong đầu óc. Nó để lại <em>kết quả cụ thể, có thể quan sát được</em>.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <h4>Tính có mục đích</h4>
+                  <p>Khác với bản năng động vật, thực tiễn của con người <em>được dẫn hướng bởi mục tiêu và kế hoạch</em> có ý thức trước.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                  <h4>Tính lịch sử - xã hội</h4>
+                  <p>Thực tiễn không phải của cá nhân đơn độc, mà là <em>tích lũy qua các thế hệ</em> và được thực hiện trong bối cảnh xã hội.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                  <h4>Tính cải biến thế giới</h4>
+                  <p>Thực tiễn không chỉ nhận biết thế giới mà còn <em>thay đổi nó</em> — đây là điểm Marx phê phán Feuerbach thụ động.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="acc2">
+        <div class="accordion-header" onclick="toggleAccordion('acc2')">
+          <div class="accordion-title">
+            <span class="accordion-num">02</span>
+            Ba Hình Thức Thực Tiễn
+          </div>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Hình Thức</th><th>Mô Tả</th><th>Ví Dụ</th><th>Vị Trí</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong> Sản xuất vật chất</strong></td>
+                    <td>Lao động tạo ra của cải, phương tiện sinh sống</td>
+                    <td>Nông dân trồng lúa, công nhân sản xuất ô tô</td>
+                    <td>Cơ bản nhất</td>
+                  </tr>
+                  <tr>
+                    <td><strong> Đấu tranh chính trị - xã hội</strong></td>
+                    <td>Hoạt động biến đổi quan hệ xã hội, nhà nước</td>
+                    <td>Phong trào công nhân, cách mạng xã hội</td>
+                    <td>Cao cấp nhất</td>
+                  </tr>
+                  <tr>
+                    <td><strong> Thực nghiệm khoa học</strong></td>
+                    <td>Nghiên cứu, thí nghiệm kiểm chứng giả thuyết</td>
+                    <td>Thí nghiệm vật lý, thử nghiệm vaccine</td>
+                    <td>Đặc thù nhất</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="example-box" style="background:var(--bg-secondary);border-left:3px solid var(--accent-gold);padding:1rem;border-radius:0 8px 8px 0;margin-top:0.75rem;">
+              <strong> Ghi nhớ:</strong> Ba hình thức không tách biệt nhau — trong thực tế chúng đan xen và tác động qua lại.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="acc3">
+        <div class="accordion-header" onclick="toggleAccordion('acc3')">
+          <div class="accordion-title">
+            <span class="accordion-num">03</span>
+            Mối Quan Hệ Thực Tiễn và Nhận Thức
+          </div>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            <p style="margin-bottom:1rem;">Thực tiễn đóng <strong>4 vai trò</strong> trong quá trình nhận thức:</p>
+            <div class="concept-bar">
+              <div class="concept-bar-header">
+                <span class="concept-label"> Cơ sở, điểm xuất phát của nhận thức</span>
+                <span class="concept-pct">100%</span>
+              </div>
+              <div class="concept-track"><div class="concept-fill" data-width="100%" style="width:0%"></div></div>
+            </div>
+            <div class="concept-bar">
+              <div class="concept-bar-header">
+                <span class="concept-label"> Động lực thúc đẩy nhận thức phát triển</span>
+                <span class="concept-pct">90%</span>
+              </div>
+              <div class="concept-track"><div class="concept-fill" data-width="90%" style="width:0%"></div></div>
+            </div>
+            <div class="concept-bar">
+              <div class="concept-bar-header">
+                <span class="concept-label"> Mục đích cuối cùng của nhận thức</span>
+                <span class="concept-pct">85%</span>
+              </div>
+              <div class="concept-track"><div class="concept-fill" data-width="85%" style="width:0%"></div></div>
+            </div>
+            <div class="concept-bar">
+              <div class="concept-bar-header">
+                <span class="concept-label"> Tiêu chuẩn kiểm định tính chân thực</span>
+                <span class="concept-pct">95%</span>
+              </div>
+              <div class="concept-track"><div class="concept-fill" data-width="95%" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ---- 04. Chân lý khách quan ---- -->
+    <div id="section-chan-ly" class="reveal">
+      <h2 class="content-heading">04. Chân Lý Và Các Đặc Tính</h2>
+
+      <p class="content-para">
+        Trong nhận thức luận Marxist, <span class="kw">chân lý</span> là sự nhận thức phản ánh
+        đúng thực tế khách quan. Chân lý có ba tính chất cốt lõi:
+      </p>
+
+      <div class="grid-3" style="margin:1.5rem 0;">
+        <div class="card reveal">
+          
+          <h3 class="card-title">Tính Khách Quan</h3>
+          <p class="card-text">
+            Nội dung của chân lý không phụ thuộc vào ý muốn, mong muốn của con người.
+            Trái đất vẫn quay quanh mặt trời dù Giáo hội không muốn tin.
+          </p>
+        </div>
+        <div class="card reveal reveal-delay-1">
+          
+          <h3 class="card-title">Tính Tương Đối - Tuyệt Đối</h3>
+          <p class="card-text">
+            Chân lý tương đối: đúng trong giới hạn nhất định, có thể bị bổ sung.
+            Chân lý tuyệt đối: sự thống nhất của vô số chân lý tương đối được tích lũy qua thực tiễn.
+          </p>
+        </div>
+        <div class="card reveal reveal-delay-2">
+          
+          <h3 class="card-title">Tính Cụ Thể - Lịch Sử</h3>
+          <p class="card-text">
+            Chân lý luôn gắn với điều kiện, hoàn cảnh cụ thể. Nước sôi ở 100°C
+            là đúng ở áp suất tiêu chuẩn — thay đổi điều kiện thì kết quả khác.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        
+        <div class="callout-body">
+          <h4>Không Được Nhầm Lẫn</h4>
+          <p>
+            Chân lý  Sự thật chủ quan. <em>"Tôi nghĩ điều này đúng"</em> không phải chân lý theo nghĩa Marxist.
+            Chân lý cần được xác nhận qua thực tiễn khách quan — kết quả đo lường được, quan sát được.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ---- 05. Tiêu chuẩn chân lý ---- -->
+    <div id="section-tieu-chuan" class="reveal">
+      <h2 class="content-heading">05. Tại Sao Thực Tiễn Là Tiêu Chuẩn Duy Nhất?</h2>
+
+      <p class="content-para">
+        Marx lập luận rằng <span class="kw">chỉ có thực tiễn</span> mới đáp ứng được
+        yêu cầu của một tiêu chuẩn kiểm định chân lý, vì hai lý do căn bản:
+      </p>
+
+      <div class="grid-2" style="margin:1.5rem 0;">
+        <div class="callout key">
+          
+          <div class="callout-body">
+            <h4>Lý Do 1: Thực tiễn là khách quan</h4>
+            <p>
+              Kết quả thực tiễn không phụ thuộc vào ý kiến hay ý muốn của bất kỳ ai.
+              Cây cầu đứng vững hay sụp đổ — thiên nhiên không ngu xuẩn và cũng không thiên vị.
+            </p>
+          </div>
+        </div>
+        <div class="callout note">
+          
+          <div class="callout-body">
+            <h4>Lý Do 2: Thực tiễn có tính phổ quát</h4>
+            <p>
+              Nhiều người, nhiều nơi, nhiều thời điểm khác nhau cùng thực hiện thực tiễn
+              và đều ra một kết quả — đó là bằng chứng mạnh nhất cho chân lý.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout key" style="margin-top:1rem;">
+        
+        <div class="callout-body">
+          <h4>Nhưng Thực Tiễn Không Tuyệt Đối</h4>
+          <p>
+            Thực tiễn cũng có <strong>tính lịch sử</strong> — giới hạn bởi trình độ phát triển của thời đại.
+            Do đó, tiêu chuẩn thực tiễn vừa là <em>tuyệt đối</em> (không tiêu chuẩn nào cao hơn)
+            vừa là <em>tương đối</em> (thực tiễn hiện tại chưa kiểm nghiệm được mọi thứ).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ---- 06. Ví dụ minh họa ---- -->
+    <div id="section-vi-du" class="reveal">
+      <h2 class="content-heading">06. Ví Dụ Minh Họa Từ Thực Tế</h2>
+
+      <p class="content-para">
+        Để làm rõ nhận định của Marx, hãy xem xét các tình huống cụ thể từ lịch sử và đời sống:
+      </p>
+
+      <div class="example-card reveal">
+        <div class="example-card-tag"> Khoa Học</div>
+        <h4>Thuyết Vi Trùng Gây Bệnh (Germ Theory)</h4>
+        <p>
+          Trước thế kỷ 19, người ta tin bệnh tật do "khí xấu" (miasma). Louis Pasteur
+          <strong>không thuyết phục</strong> ai bằng lý thuyết đơn thuần.
+          Ông tiến hành thí nghiệm <em>bình thiên nga cổ cong</em> năm 1859 —
+          chứng minh vi sinh vật từ không khí gây ra sự thối hỏng.
+        </p>
+        <div class="result">
+           Kết quả thực tiễn = xác nhận chân lý. Từ đó y học hiện đại ra đời với vaccine, phẫu thuật vô trùng, kháng sinh.
+        </div>
+      </div>
+
+      <div class="example-card reveal reveal-delay-1">
+        <div class="example-card-tag"> Sản Xuất Nông Nghiệp</div>
+        <h4>Cải Cách Đất Đai — Cuộc Kiểm Nghiệm Lịch Sử</h4>
+        <p>
+          Lý thuyết nói: <em>"Giao đất cho nông dân sẽ tăng năng suất hơn là tập trung vào trang trại nhà nước"</em>.
+          Nhiều quốc gia đã thực nghiệm cả hai mô hình trong lịch sử.
+          Kết quả thực tiễn tại nhiều nơi (ở Việt Nam qua khoán hộ 1981) đã <strong>xác nhận giả thuyết ban đầu</strong>.
+        </p>
+        <div class="result">
+           Không cần tranh luận lý thuyết nữa — thực tiễn đã trả lời câu hỏi.
+        </div>
+      </div>
+
+      <div class="example-card reveal reveal-delay-2">
+        <div class="example-card-tag"> Công Nghệ Hiện Đại</div>
+        <h4>Vaccine mRNA và COVID-19</h4>
+        <p>
+          Công nghệ mRNA tồn tại dưới dạng lý thuyết từ những năm 1990.
+          Chỉ đến khi đại dịch COVID-19 xảy ra, vaccine mRNA được phát triển và
+          thử nghiệm lâm sàng quy mô lớn (hàng trăm triệu người).
+          Dữ liệu thực tiễn đã <strong>xác nhận hiệu quả</strong> của công nghệ này.
+        </p>
+        <div class="result">
+           30 năm lý thuyết  được xác nhận bởi thực tiễn đại dịch. Đây chính là Marx đang nói.
+        </div>
+      </div>
+
+      <div class="example-card reveal">
+        <div class="example-card-tag"> Đời Sống Cá Nhân</div>
+        <h4>Học Bơi — Không Thể Chỉ Đọc Sách</h4>
+        <p>
+          Bạn có thể đọc 100 cuốn sách về kỹ thuật bơi lội, học thuộc lý thuyết cơ học chất lưu,
+          xem tất cả video trên YouTube... Nhưng bạn chỉ <em>thực sự biết bơi</em> khi nhảy xuống nước.
+          Thực tiễn (nhảy xuống hồ) mới là tiêu chuẩn xác nhận: bạn có bơi được không?
+        </p>
+        <div class="result">
+           Chân lý của "tôi biết bơi" được kiểm nghiệm bằng thực tiễn, không phải bằng lý thuyết.
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ---- 07. Ý nghĩa ---- -->
+    <div id="section-y-nghia" class="reveal">
+      <h2 class="content-heading">07. Ý Nghĩa Đối Với Thế Giới Hiện Đại</h2>
+
+      <p class="content-para">
+        Nhận định của Marx viết năm 1845 có giá trị ứng dụng sâu sắc trong thế giới ngày nay:
+      </p>
+
+      <div class="grid-2" style="margin:1.5rem 0;">
+        <div class="card reveal">
+          
+          <h3 class="card-title">Trong Giáo Dục</h3>
+          <p class="card-text">
+            Học không chỉ là thuộc lý thuyết — phải thực hành, làm dự án, thực tập.
+            Giáo dục STEM, học trải nghiệm (experiential learning) đều dựa trên
+            nguyên lý này: <em>thực tiễn kiểm nghiệm và củng cố nhận thức</em>.
+          </p>
+        </div>
+        <div class="card reveal reveal-delay-1">
+          
+          <h3 class="card-title">Trong Quản Lý & Doanh Nghiệp</h3>
+          <p class="card-text">
+            Chiến lược kinh doanh phải được kiểm nghiệm qua thị trường.
+            Mô hình "Lean Startup" (khởi nghiệp tinh gọn) hoàn toàn phù hợp với
+            tư tưởng Marx: <em>thực nghiệm nhanh, học từ kết quả thực tế</em>.
+          </p>
+        </div>
+        <div class="card reveal">
+          
+          <h3 class="card-title">Trong Y Học & Khoa Học</h3>
+          <p class="card-text">
+            Thử nghiệm lâm sàng (clinical trial) chính là thực tiễn kiểm nghiệm chân lý của y học.
+            Không thể nói một loại thuốc "có vẻ không độc hại" — phải thử nghiệm thực tế.
+          </p>
+        </div>
+        <div class="card reveal reveal-delay-1">
+          
+          <h3 class="card-title">Trong Kỷ Nguyên AI</h3>
+          <p class="card-text">
+            Các mô hình AI được đánh giá không qua lý thuyết toán học thuần túy, mà qua
+            <em>hiệu quả thực tế trong ứng dụng</em>. Benchmark, deployment, user feedback
+            — đây là "thực tiễn" kiểm nghiệm chân lý của AI.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote-block">
+        <p>
+          "Vấn đề không chỉ là nhận thức thế giới, mà là <strong>thay đổi nó</strong>.
+          Và để thay đổi đúng, chúng ta cần chân lý — mà chân lý chỉ có qua thực tiễn."
+        </p>
+        <cite>— Diễn giải từ tinh thần Luận Đề Feuerbach</cite>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ---- 08. Quiz ---- -->
+    <div id="section-quiz" class="reveal">
+      <h2 class="content-heading">08. Kiểm Tra Hiểu Biết</h2>
+      <p class="content-para">Trả lời các câu hỏi sau để kiểm tra mức độ hiểu về nhận định của Marx:</p>
+
+      <!-- Q1 -->
+      <div class="quiz-box">
+        <p class="quiz-question">Câu 1: Theo Marx, điều gì là tiêu chuẩn duy nhất để xác định chân lý?</p>
+        <div class="quiz-options" id="q1">
+          <div class="quiz-option" onclick="answer(this, 'q1', false, 'fb1')">
+            <div class="quiz-option-bullet">A</div>
+            Lý luận triết học và suy luận logic
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q1', false, 'fb1')">
+            <div class="quiz-option-bullet">B</div>
+            Ý kiến của đa số xã hội
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q1', true, 'fb1')">
+            <div class="quiz-option-bullet">C</div>
+            Thực tiễn — hoạt động vật chất của con người
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q1', false, 'fb1')">
+            <div class="quiz-option-bullet">D</div>
+            Kinh sách và truyền thống lịch sử
+          </div>
+        </div>
+        <div class="quiz-feedback correct-fb" id="fb1">
+           Chính xác! Marx khẳng định "thực tiễn là tiêu chuẩn kiểm định chân lý" — không phải lý thuyết hay ý kiến đa số.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-box">
+        <p class="quiz-question">Câu 2: Marx phê phán Feuerbach ở điểm nào?</p>
+        <div class="quiz-options" id="q2">
+          <div class="quiz-option" onclick="answer(this, 'q2', false, 'fb2')">
+            <div class="quiz-option-bullet">A</div>
+            Feuerbach là nhà duy tâm, tin vào ý thức thuần túy
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q2', true, 'fb2')">
+            <div class="quiz-option-bullet">B</div>
+            Feuerbach là duy vật nhưng thụ động — quan sát mà không cải tạo thế giới
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q2', false, 'fb2')">
+            <div class="quiz-option-bullet">C</div>
+            Feuerbach phủ nhận sự tồn tại của vật chất
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q2', false, 'fb2')">
+            <div class="quiz-option-bullet">D</div>
+            Feuerbach không nghiên cứu kinh tế học chính trị
+          </div>
+        </div>
+        <div class="quiz-feedback correct-fb" id="fb2">
+           Đúng! Feuerbach đã tiến bộ hơn Hegel nhưng vẫn thiếu quan điểm về thực tiễn cải tạo thế giới — đây là hạn chế Marx vượt qua.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-box">
+        <p class="quiz-question">Câu 3: Hình thức thực tiễn nào được coi là "cơ bản nhất" theo triết học Marxist?</p>
+        <div class="quiz-options" id="q3">
+          <div class="quiz-option" onclick="answer(this, 'q3', false, 'fb3')">
+            <div class="quiz-option-bullet">A</div>
+            Thực nghiệm khoa học
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q3', false, 'fb3')">
+            <div class="quiz-option-bullet">B</div>
+            Đấu tranh chính trị - xã hội
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q3', true, 'fb3')">
+            <div class="quiz-option-bullet">C</div>
+            Sản xuất vật chất
+          </div>
+          <div class="quiz-option" onclick="answer(this, 'q3', false, 'fb3')">
+            <div class="quiz-option-bullet">D</div>
+            Hoạt động giáo dục
+          </div>
+        </div>
+        <div class="quiz-feedback correct-fb" id="fb3">
+           Chính xác! Sản xuất vật chất là nền tảng của đời sống xã hội — không có nó thì không có các hình thức hoạt động khác.
+        </div>
+      </div>
+    </div>
+
+  </main><!-- end content-main -->
+</div><!-- end content-layout -->
+
+<!-- ======================== FOOTER ======================== -->
+<footer class="footer" style="margin-top:4rem;">
+  <div class="footer-brand"> Triết Học Marx</div>
+  <p class="footer-text">
+    Trang web học thuật phục vụ môn Triết học Mác – Lênin (MLN111).
+  </p>
+  <div class="footer-links">
+    <a href="index.html">Trang Chủ</a>
+    <a href="content.html">Nội Dung</a>
+    <a href="ai-usage.html">AI & Triết Học</a>
+  </div>
+  <p class="footer-copy">© 2025 · MLN111 · Marxist Epistemology</p>
+</footer>
+
+</div><!-- end page-wrapper -->
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight);
+    document.getElementById('readingBar').style.width = (scrolled * 100) + '%';
+  });
+
+  // Intersection observer for reveals + concept bars
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.concept-fill').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width; }, 200);
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+
+  // Accordion
+  function toggleAccordion(id) {
+    const item = document.getElementById(id);
+    const body = item.querySelector('.accordion-body');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.accordion-item').forEach(a => {
+      a.classList.remove('open');
+      a.querySelector('.accordion-body').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  // Init open accordions
+  document.querySelectorAll('.accordion-item.open').forEach(item => {
+    const body = item.querySelector('.accordion-body');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const tabId = this.dataset.tab;
+      const tabList = this.closest('.tab-list');
+      const tabContainer = this.closest('.tabs');
+      tabList.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      tabContainer.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      tabContainer.querySelector('#' + tabId).classList.add('active');
+    });
+  });
+
+  // Quiz
+  function answer(el, qId, isCorrect, fbId) {
+    const group = document.getElementById(qId);
+    if (group.dataset.answered) return;
+    group.dataset.answered = '1';
+    group.querySelectorAll('.quiz-option').forEach(o => {
+      o.style.pointerEvents = 'none';
+    });
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      group.querySelectorAll('.quiz-option')[2].classList.add('correct');
+    }
+    const fb = document.getElementById(fbId);
+    fb.classList.add('show');
+    if (!isCorrect) {
+      fb.className = 'quiz-feedback wrong-fb show';
+      fb.textContent = ' Chưa đúng. Đáp án đúng là C: Thực tiễn — hoạt động vật chất, chính trị-xã hội và thực nghiệm khoa học của con người.';
+    }
+  }
+
+  // Sidebar active state on scroll
+  const sections = ['boi-canh', 'phan-tich', 'thuc-tien', 'chan-ly', 'tieu-chuan', 'vi-du', 'y-nghia', 'quiz'];
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id.replace('section-', '');
+        document.querySelectorAll('.sidebar-nav__list a').forEach(a => a.classList.remove('active'));
+        const link = document.getElementById('link-' + id);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => {
+    const el = document.getElementById('section-' + s);
+    if (el) sectionObserver.observe(el);
+  });
+</script>
+</body>
+</html>
